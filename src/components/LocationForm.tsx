@@ -1,5 +1,3 @@
-// Komponen form untuk input lokasi manual oleh pengguna
-// Mendukung input nama kota (misal: "Jakarta") atau koordinat (misal: "-6.2, 106.8")
 import { useState } from 'react';
 import { parseManualInput } from '../services/locationService';
 import { useAppStore } from '../store/appStore';

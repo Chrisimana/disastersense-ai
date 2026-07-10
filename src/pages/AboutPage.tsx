@@ -1,3 +1,10 @@
+import reactIcon from '../assets/React.svg';
+import leafletIcon from '../assets/Leaflet.svg';
+import openStreetMapIcon from '../assets/OpenStreetMap.svg';
+import openMeteoIcon from '../assets/Open-Meteo.png';
+import geolocationIcon from '../assets/Geolocation.png';
+import browserNotificationsIcon from '../assets/BrowserNotifications.svg';
+
 export default function AboutPage() {
   return (
     <main
@@ -126,14 +133,14 @@ export default function AboutPage() {
                 padding: '1rem 1.25rem',
               }}
             >
-              <div
+              <img
+                src={tech.icon}
+                alt={tech.name}
                 style={{
-                  fontSize: '1.5rem',
+                  height: '1.5rem',
                   marginBottom: '0.4rem',
                 }}
-              >
-                {tech.icon}
-              </div>
+              />
               <div
                 style={{
                   fontWeight: 700,
@@ -157,32 +164,32 @@ export default function AboutPage() {
 
 const TECHNOLOGIES = [
   {
-    icon: '⚛️',
+    icon: reactIcon,
     name: 'React',
     description: 'Library UI untuk membangun antarmuka yang reaktif dan komponen yang dapat digunakan ulang.',
   },
   {
-    icon: '🗺️',
+    icon: leafletIcon,
     name: 'Leaflet.js',
     description: 'Library peta interaktif open-source yang ringan dan mudah dikustomisasi.',
   },
   {
-    icon: '🌍',
+    icon: openStreetMapIcon,
     name: 'OpenStreetMap',
     description: 'Penyedia tile peta gratis berbasis kontribusi komunitas global.',
   },
   {
-    icon: '🌤️',
+    icon: openMeteoIcon,
     name: 'Open-Meteo API',
     description: 'API cuaca open-source yang menyediakan data prakiraan tanpa memerlukan API key.',
   },
   {
-    icon: '📍',
+    icon: geolocationIcon,
     name: 'Geolocation API',
     description: 'API browser bawaan untuk mendeteksi koordinat lokasi pengguna secara akurat.',
   },
   {
-    icon: '🔔',
+    icon: browserNotificationsIcon,
     name: 'Browser Notifications API',
     description: 'API browser untuk mengirimkan notifikasi sistem meskipun tab tidak aktif.',
   },

@@ -2,6 +2,10 @@ import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useAppStore } from '../store/appStore';
 import { detectGPS } from '../services/locationService';
+import realtimeIcon from '../assets/Realtime.png';
+import petaRisikoIcon from '../assets/PetaRisiko.png';
+import totalAlertIcon from '../assets/TotalAlert.png';
+import edukasiBencanaIcon from '../assets/EdukasiBencana.png';
 import './LandingPage.css';
 
 export default function LandingPage() {
@@ -66,19 +70,19 @@ export default function LandingPage() {
         {/* Fitur singkat */}
         <div className="landing__features">
           <div className="landing__feature">
-            <span className="landing__feature-icon">🌧️</span>
+            <img className="landing__feature-icon" src={realtimeIcon} alt="" />
             <span>Cuaca Real-time</span>
           </div>
           <div className="landing__feature">
-            <span className="landing__feature-icon">📍</span>
+            <img className="landing__feature-icon" src={petaRisikoIcon} alt="" />
             <span>Deteksi Lokasi</span>
           </div>
           <div className="landing__feature">
-            <span className="landing__feature-icon">🔔</span>
+            <img className="landing__feature-icon" src={totalAlertIcon} alt="" />
             <span>Peringatan Dini</span>
           </div>
           <div className="landing__feature">
-            <span className="landing__feature-icon">📚</span>
+            <img className="landing__feature-icon" src={edukasiBencanaIcon} alt="" />
             <span>Edukasi Bencana</span>
           </div>
         </div>

@@ -1,11 +1,15 @@
 import { useState } from 'react';
 import { educationData, type EducationEntry } from '../data/educationData';
+import tandaPeringatanIcon from '../assets/TandaPeringatan.png';
+import sebelumBencanaIcon from '../assets/SebelumBencana.png';
+import saatBencanaIcon from '../assets/SaatBencana.png';
+import setelahBencanaIcon from '../assets/SetelahBencana.png';
 
 function Section({ title, items, icon }: { title: string; items: string[]; icon: string }) {
   return (
     <div style={{ marginBottom: '1.25rem' }}>
       <h3 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#1e3a5f', margin: '0 0 0.5rem', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-        <span>{icon}</span> {title}
+        <img src={icon} alt="" style={{ height: '1rem' }} /> {title}
       </h3>
       <ul style={{ margin: 0, paddingLeft: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
         {items.map((item, i) => (
@@ -142,10 +146,10 @@ function DisasterCard({ entry }: { entry: EducationEntry }) {
                 <p style={{ margin: '0 0 1.25rem', fontSize: '0.875rem', color: '#475569', lineHeight: 1.6 }}>
                   {entry.description}
                 </p>
-                <Section title="Tanda-Tanda Peringatan" items={entry.warningSigns} icon="⚠️" />
-                <Section title="Langkah Sebelum Bencana" items={entry.beforeSteps} icon="📋" />
-                <Section title="Langkah Saat Bencana" items={entry.duringSteps} icon="🚨" />
-                <Section title="Langkah Setelah Bencana" items={entry.afterSteps} icon="✅" />
+                <Section title="Tanda-Tanda Peringatan" items={entry.warningSigns} icon={tandaPeringatanIcon} />
+                <Section title="Langkah Sebelum Bencana" items={entry.beforeSteps} icon={sebelumBencanaIcon} />
+                <Section title="Langkah Saat Bencana" items={entry.duringSteps} icon={saatBencanaIcon} />
+                <Section title="Langkah Setelah Bencana" items={entry.afterSteps} icon={setelahBencanaIcon} />
               </>
             ) : (
               <div>

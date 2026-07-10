@@ -5,7 +5,6 @@ import Dashboard from './Dashboard';
 import type { LocationData, WeatherData, RiskResult, RiskStatus } from '../types';
 
 // Mocks
-
 vi.mock('../store/appStore', () => ({
   useAppStore: vi.fn(),
 }));
@@ -18,7 +17,6 @@ vi.mock('../services/locationService', () => ({
 import { useAppStore } from '../store/appStore';
 
 // Arbitraries
-
 const riskStatusArb = fc.constantFrom<RiskStatus>('Aman', 'Waspada', 'Bahaya');
 
 const locationArb: fc.Arbitrary<LocationData> = fc.record({

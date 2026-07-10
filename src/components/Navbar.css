@@ -15,6 +15,9 @@
 
 /* Brand */
 .navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: #fff;
   text-decoration: none;
   font-weight: 700;
@@ -22,6 +25,11 @@
   letter-spacing: 0.5px;
   transition: opacity 200ms ease;
   flex-shrink: 0;
+}
+
+.navbar__logo {
+  height: 32px;
+  width: auto;
 }
 
 .navbar__brand:hover {

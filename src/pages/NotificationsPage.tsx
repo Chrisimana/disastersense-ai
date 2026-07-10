@@ -2,6 +2,9 @@ import { useState, useEffect } from 'react';
 import { useAppStore } from '../store/appStore';
 import { getAlertHistory, requestBrowserPermission, clearHistory } from '../services/notificationService';
 import type { AlertEntry, RiskStatus } from '../types';
+import waktuIcon from '../assets/Waktu.svg';
+import lokasiIcon from '../assets/Lokasi.svg';
+import browserNotificationsIcon from '../assets/BrowserNotifications.svg';
 
 const STATUS_COLOR: Record<RiskStatus, string> = {
   Aman: '#22c55e',
@@ -59,10 +62,10 @@ function AlertCard({ alert }: { alert: AlertEntry }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem' }}>
         <div>
           <p style={{ margin: 0, fontSize: '0.875rem', color: '#64748b' }}>
-            🕐 {formatTimestamp(alert.timestamp)}
+            <img src={waktuIcon} alt="" style={{ height: '0.85rem', verticalAlign: 'middle', marginRight: '0.3rem' }} /> {formatTimestamp(alert.timestamp)}
           </p>
           <p style={{ margin: '0.25rem 0 0', fontSize: '0.95rem', fontWeight: 600, color: '#1e3a5f' }}>
-            📍 {alert.location}
+            <img src={lokasiIcon} alt="" style={{ height: '0.9rem', verticalAlign: 'middle', marginRight: '0.3rem' }} /> {alert.location}
           </p>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
@@ -157,8 +160,8 @@ export default function NotificationsPage() {
           }}
         >
           <div>
-            <p style={{ margin: 0, fontWeight: 600, color: '#1d4ed8', fontSize: '0.9rem' }}>
-              🔔 Aktifkan Notifikasi Browser
+            <p style={{ margin: 0, fontWeight: 600, color: '#1d4ed8', fontSize: '0.9rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+              <img src={browserNotificationsIcon} alt="" style={{ height: '1rem' }} /> Aktifkan Notifikasi Browser
             </p>
             <p style={{ margin: '0.2rem 0 0', color: '#3b82f6', fontSize: '0.8rem' }}>
               {permission === 'denied'
@@ -198,7 +201,7 @@ export default function NotificationsPage() {
             color: '#94a3b8',
           }}
         >
-          <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>🔕</div>
+          <img src={browserNotificationsIcon} alt="" style={{ height: '2.5rem', marginBottom: '0.75rem' }} />
           <p style={{ fontSize: '1rem', fontWeight: 600, margin: 0 }}>Belum ada peringatan</p>
           <p style={{ fontSize: '0.875rem', marginTop: '0.4rem' }}>
             Peringatan akan muncul di sini saat status risiko meningkat.

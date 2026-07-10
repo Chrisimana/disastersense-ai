@@ -29,16 +29,16 @@ export const useAppStore = create<AppStore>((set, get) => ({
     set({ location, isLoadingWeather: true, weatherError: null });
 
     try {
-      // Location_Service → Weather_Service
+      // Location_Service - Weather_Service
       const weather = await fetchWeather(location);
       set({ weather, isLoadingWeather: false });
 
-      // Weather_Service → Risk_Engine
+      // Weather_Service - Risk_Engine
       const previousRiskResult = get().riskResult;
       const riskResult = calculate(weather);
       set({ riskResult });
 
-      // Risk_Engine → Notification_Service
+      // Risk_Engine - Notification_Service
       const alert = checkAndAlert(
         previousRiskResult,
         riskResult,

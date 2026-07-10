@@ -1,4 +1,3 @@
-// Komponen peta interaktif berbasis Leaflet
 import { useEffect, useRef, useCallback } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -36,7 +35,6 @@ function createRiskIcon(status: RiskStatus): L.DivIcon {
   });
 }
 
-// Membuat konten HTML popup yang muncul saat marker diklik
 function buildPopupHtml(marker: MapMarker): string {
   const color = getRiskColor(marker.status);
   return `
@@ -52,11 +50,11 @@ function buildPopupHtml(marker: MapMarker): string {
 }
 
 export default function MapComponent({ center, zoom = 12, markers = [] }: MapComponentProps) {
-  const containerRef = useRef<HTMLDivElement>(null);   // referensi ke elemen DOM container peta
-  const mapRef = useRef<L.Map | null>(null);           // instance peta Leaflet
-  const markersRef = useRef<Map<string, L.Marker>>(new Map()); // cache marker aktif (key: "lat,lon")
-  const tileErrorRef = useRef(false);                  // flag untuk mencegah duplikasi pesan error tile
-  const tileLayerRef = useRef<L.TileLayer | null>(null); // referensi tile layer OpenStreetMap
+  const containerRef = useRef<HTMLDivElement>(null);   
+  const mapRef = useRef<L.Map | null>(null);           
+  const markersRef = useRef<Map<string, L.Marker>>(new Map()); 
+  const tileErrorRef = useRef(false);                 
+  const tileLayerRef = useRef<L.TileLayer | null>(null); 
 
   // Inisialisasi peta Leaflet
   useEffect(() => {
@@ -93,12 +91,10 @@ export default function MapComponent({ center, zoom = 12, markers = [] }: MapCom
     };
   }, []);
 
-  // Perbarui posisi dan zoom peta saat props center atau zoom berubah
   useEffect(() => {
     mapRef.current?.setView(center, zoom);
   }, [center, zoom]);
 
-  // Sinkronisasi marker di peta dengan data props terbaru secara efisien
   useEffect(() => {
     const map = mapRef.current;
     if (!map) return;
@@ -130,7 +126,6 @@ export default function MapComponent({ center, zoom = 12, markers = [] }: MapCom
     });
   }, [markers]);
 
-  // Fungsi utilitas untuk memindahkan tampilan peta ke koordinat tertentu dari luar komponen
   const centerOn = useCallback((lat: number, lon: number, z?: number) => {
     mapRef.current?.setView([lat, lon], z ?? zoom);
   }, [zoom]);

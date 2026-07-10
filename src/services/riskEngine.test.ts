@@ -18,12 +18,10 @@ function makeWeather(rainfall: number, windSpeed: number): WeatherData {
 
 // Reset lastResult between tests by calling calculate with null
 beforeEach(() => {
-  // Force-reset module state by calling with null (returns stale default)
   calculate(null);
 });
 
 // Property-Based Tests
-
 describe('Property 6: Klasifikasi Risiko Sesuai Aturan', () => {
 
   it('status Aman iff rainfall < 10 AND windSpeed < 40 — Validates: Requirements 3.1, 3.2', () => {
@@ -194,7 +192,7 @@ describe('Property 7: Faktor Pemicu Selalu Disertakan', () => {
           if (result.status === 'Waspada' || result.status === 'Bahaya') {
             return result.triggeringFactors.length >= 1;
           }
-          return true; // Aman has no triggering factors — that's expected
+          return true;
         }
       ),
       { numRuns: 100 }
@@ -316,7 +314,6 @@ describe('Property 8: Pertahanan Status Saat Data Tidak Lengkap', () => {
 });
 
 // Unit Tests
-
 describe('calculate — boundary conditions', () => {
   // Tepat di batas bawah Waspada
   it('rainfall tepat 10 mm/jam → Waspada', () => {
@@ -339,12 +336,12 @@ describe('calculate — boundary conditions', () => {
     expect(result.status).toBe('Waspada');
   });
 
-  // Tepat di bawah batas Waspada → Aman
+  // Tepat di bawah batas Waspada -> Aman
   it('rainfall 9.9999 dan windSpeed 39.9999 → Aman', () => {
     expect(calculate(makeWeather(9.9999, 39.9999)).status).toBe('Aman');
   });
 
-  // Tepat di atas batas Waspada → Bahaya
+  // Tepat di atas batas Waspada -> Bahaya
   it('rainfall 50.0001 mm/jam → Bahaya', () => {
     expect(calculate(makeWeather(50.0001, 0)).status).toBe('Bahaya');
   });

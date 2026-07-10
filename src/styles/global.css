@@ -6,15 +6,15 @@
   --color-danger: #ef4444;
   --color-info: #3b82f6;
 
-  /* Brand / neutral palette */
+  /* Brand */
   --color-brand: #1e3a5f;
   --color-brand-dark: #0f2340;
   --color-brand-mid: #2d4f7c;
 
-  /* Text — contrast ≥ 4.5:1 against white (#fff) */
-  --color-text-primary: #1e293b;   /* 16.1:1 on white */
-  --color-text-secondary: #475569; /* 5.9:1 on white */
-  --color-text-muted: #64748b;     /* 4.6:1 on white */
+  /* Text */
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
 
   /* Backgrounds */
   --color-bg: #f8fafc;
@@ -86,7 +86,7 @@ a:hover {
   color: #2563eb;
 }
 
-/* Interactive element feedback (≤ 200ms) */
+/* Interactive element feedback */
 button,
 [role="button"],
 input[type="submit"],
@@ -110,7 +110,7 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Utility: visually hidden (accessibility) */
+/* Utility: visually hidden */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -166,7 +166,7 @@ textarea:focus-visible {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
 }
 
-/* Spin animation (used by loading indicator) */
+/* Spin animation */
 @keyframes spin {
   from { transform: rotate(0deg); }
   to   { transform: rotate(360deg); }

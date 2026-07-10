@@ -1,16 +1,16 @@
 export interface LocationData {
-  lat: number;       // -90 hingga 90
-  lon: number;       // -180 hingga 180
+  lat: number;
+  lon: number;
   cityName: string;
   source: 'gps' | 'manual';
 }
 
 export interface WeatherData {
-  rainfall: number;       // mm/jam (precipitation)
-  windSpeed: number;      // km/jam (windspeed_10m)
-  humidity: number;       // % (relativehumidity_2m)
-  temperature: number;    // °C (temperature_2m)
-  weatherCode: number;    // kode cuaca WMO (weathercode)
+  rainfall: number;       // mm/jam
+  windSpeed: number;      // km/jam
+  humidity: number;       // %
+  temperature: number;    // °C 
+  weatherCode: number;    // kode cuaca WMO 
   timestamp: number;      // Unix timestamp
   isStale: boolean;
 }

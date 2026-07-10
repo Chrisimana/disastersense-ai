@@ -15,14 +15,13 @@ beforeEach(() => {
 });
 
 // Property-Based Tests
-
 describe('Property 5: Kelengkapan Field Data Cuaca', () => {
   it(
     'WeatherData selalu memiliki semua field yang terdefinisi dengan tipe number — Validates: Requirements 2.2',
     async () => {
 
       const openMeteoResponseArb = fc
-        .integer({ min: 1, max: 24 }) // number of hourly entries
+        .integer({ min: 1, max: 24 })
         .chain((size) =>
           fc.record({
             latitude: fc.double({ min: -90, max: 90, noNaN: true }),
@@ -93,7 +92,6 @@ describe('Property 5: Kelengkapan Field Data Cuaca', () => {
 });
 
 // Unit Tests
-
 function buildOpenMeteoResponse(idx: number, size = 3) {
   const times = Array.from({ length: size }, (_, i) => {
     const d = new Date(Date.now() + (i - idx) * 3600 * 1000);

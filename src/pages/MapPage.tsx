@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useAppStore } from '../store/appStore';
 import MapComponent from '../components/MapComponent';
 import type { MapMarker } from '../types';
+import lokasiIcon from '../assets/Lokasi.svg';
 
 function buildWeatherSummary(weather: { rainfall: number; windSpeed: number; humidity: number; temperature: number } | null): string {
   if (!weather) return 'Data cuaca tidak tersedia';
@@ -39,7 +40,7 @@ export default function MapPage() {
         </h1>
         {location ? (
           <p style={{ margin: '0.2rem 0 0', fontSize: '0.875rem', color: '#64748b' }}>
-            📍 {location.cityName}
+            <img src={lokasiIcon} alt="" style={{ height: '0.85rem', verticalAlign: 'middle', marginRight: '0.3rem' }} /> {location.cityName}
             {riskResult && (
               <span
                 style={{

@@ -1,9 +1,8 @@
-// Komponen navigasi utama 
 import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import logo from '../assets/logo_DisasterSense_AI.png';
 import './Navbar.css';
 
-// Daftar tautan navigasi beserta path dan labelnya
 const NAV_LINKS = [
   { to: '/dashboard',     label: 'Dashboard' },
   { to: '/map',           label: 'Peta Risiko' },
@@ -13,15 +12,14 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  // State untuk mengontrol buka/tutup menu mobile
   const [menuOpen, setMenuOpen] = useState(false);
 
-  // Tutup menu mobile saat tautan diklik
   const closeMenu = () => setMenuOpen(false);
 
   return (
     <nav className="navbar">
       <NavLink to="/" className="navbar__brand" onClick={closeMenu}>
+        <img src={logo} alt="DisasterSense AI" className="navbar__logo" />
         DisasterSense AI
       </NavLink>
 

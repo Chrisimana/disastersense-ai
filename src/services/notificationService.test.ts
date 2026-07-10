@@ -441,7 +441,7 @@ describe('Property 12: Round-Trip Penyimpanan Riwayat Peringatan', () => {
         (entries) => {
           localStorageMock.clear();
 
-          // Simpan semua entri langsung ke localStorage (simulasi penyimpanan)
+          // Simpan semua entri langsung ke localStorage
           localStorageMock.setItem('disastersense_alerts', JSON.stringify(entries));
 
           const history = getAlertHistory();

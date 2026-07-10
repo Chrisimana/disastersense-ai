@@ -2,7 +2,6 @@ import { NavLink } from 'react-router-dom';
 import './Footer.css';
 
 export default function Footer() {
-  // Ambil tahun saat ini untuk copyright dinamis
   const year = new Date().getFullYear();
 
   return (

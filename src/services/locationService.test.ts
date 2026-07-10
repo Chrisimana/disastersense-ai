@@ -123,7 +123,6 @@ describe('detectGPS', () => {
 
     expect(result.source).toBe('gps');
     expect(result.cityName).toBe('Jakarta');
-    // Precision: at least 4 decimal places preserved
     expect(result.lat.toString()).toMatch(/\.\d{4,}/);
     expect(result.lon.toString()).toMatch(/\.\d{4,}/);
 
@@ -318,7 +317,6 @@ describe('Property 3: Input Tidak Valid Menghasilkan Error', () => {
     await fc.assert(
       fc.asyncProperty(
         fc.oneof(
-          // lat out of range
           fc.tuple(
             fc.oneof(
               fc.double({ min: 90.1, max: 200, noNaN: true }),
@@ -326,7 +324,6 @@ describe('Property 3: Input Tidak Valid Menghasilkan Error', () => {
             ),
             fc.double({ min: -180, max: 180, noNaN: true })
           ),
-          // lon out of range
           fc.tuple(
             fc.double({ min: -90, max: 90, noNaN: true }),
             fc.oneof(
@@ -339,7 +336,7 @@ describe('Property 3: Input Tidak Valid Menghasilkan Error', () => {
           const input = `${lat},${lon}`;
           try {
             await parseManualInput(input);
-            return false; // should have thrown
+            return false;
           } catch (err) {
             return err instanceof Error && err.message.length > 0;
           }
@@ -350,7 +347,6 @@ describe('Property 3: Input Tidak Valid Menghasilkan Error', () => {
   });
 
   it('throws an error for unrecognized city name strings — Validates: Requirements 1.4', async () => {
-    // Mock fetch to simulate Nominatim returning no results
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
       ok: true,
       json: async () => [],
@@ -358,12 +354,11 @@ describe('Property 3: Input Tidak Valid Menghasilkan Error', () => {
 
     await fc.assert(
       fc.asyncProperty(
-        // Generate strings that look like random garbage (not coordinate patterns)
         fc.stringMatching(/^[a-zA-Z]{10,20}[0-9]{3,5}$/),
         async (cityName) => {
           try {
             await parseManualInput(cityName);
-            return false; // should have thrown
+            return false;
           } catch (err) {
             return err instanceof Error && err.message.length > 0;
           }

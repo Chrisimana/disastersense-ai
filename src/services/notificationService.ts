@@ -1,4 +1,5 @@
 import type { RiskResult, RiskStatus, AlertEntry, WeatherData } from '../types';
+import peringatanBencanaIcon from '../assets/PeringatanBencana.svg';
 
 const STORAGE_KEY = 'disastersense_alerts';
 
@@ -49,7 +50,7 @@ export function checkAndAlert(
   const prevOrder = previous ? STATUS_ORDER[previous.status] : STATUS_ORDER['Aman'];
   const currOrder = STATUS_ORDER[current.status];
 
-  // Only alert if status escalates (increases)
+  // Only alert if status escalates
   if (currOrder <= prevOrder) return null;
 
   const alert: AlertEntry = {
@@ -77,10 +78,10 @@ export function sendBrowserNotification(alert: AlertEntry): void {
   if (!('Notification' in window)) return;
   if (Notification.permission !== 'granted') return;
 
-  const title = `⚠️ Peringatan Risiko: ${alert.newStatus}`;
+  const title = `Peringatan Risiko: ${alert.newStatus}`;
   const body = `Lokasi: ${alert.location}\nStatus berubah dari ${alert.previousStatus} ke ${alert.newStatus}`;
 
-  new Notification(title, { body });
+  new Notification(title, { body, icon: peringatanBencanaIcon });
 }
 
 export function getAlertHistory(): AlertEntry[] {
