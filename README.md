@@ -1,4 +1,4 @@
-# 🌋 DisasterSense AI
+# DisasterSense AI
 
 <div align="center">
 
@@ -18,7 +18,7 @@
 
 ---
 
-## 📋 Deskripsi Proyek
+## Deskripsi Proyek
 
 **DisasterSense AI** adalah aplikasi web berbasis React dan TypeScript yang dirancang untuk membantu masyarakat Indonesia meningkatkan kesiapsiagaan terhadap bencana alam. Sistem ini menganalisis data cuaca real-time dari Open-Meteo API dan mengkalkulasi tingkat risiko bencana secara otomatis berdasarkan lokasi pengguna.
 
@@ -26,7 +26,7 @@ Aplikasi ini hadir untuk menjawab kebutuhan nyata masyarakat Indonesia yang ting
 
 ---
 
-## 📑 Daftar Isi
+## Daftar Isi
 
 - [Demo](#-demo)
 - [Tampilan Aplikasi](#-tampilan-aplikasi)
@@ -43,13 +43,7 @@ Aplikasi ini hadir untuk menjawab kebutuhan nyata masyarakat Indonesia yang ting
 
 ---
 
-## 🎮 Demo
-
-> Coming Soon
-
----
-
-## 📸 Tampilan Aplikasi
+## Tampilan Aplikasi
 
 ### Landing Page
 
@@ -83,7 +77,7 @@ Aplikasi ini hadir untuk menjawab kebutuhan nyata masyarakat Indonesia yang ting
 
 ---
 
-## 🎯 Latar Belakang
+## Latar Belakang
 
 Indonesia adalah salah satu negara paling rawan bencana di dunia, berada di Cincin Api Pasifik, memiliki lebih dari 127 gunung berapi aktif, dan menghadapi ancaman banjir, tsunami, gempa bumi, serta cuaca ekstrem setiap tahunnya.
 
@@ -98,9 +92,9 @@ Kebutuhan yang melatarbelakangi proyek ini:
 
 ---
 
-## 🌟 Fitur Utama
+## Fitur Utama
 
-### 📍 Deteksi Lokasi Otomatis
+### Deteksi Lokasi Otomatis
 | Fitur             | Deskripsi                                              |
 |-------------------|--------------------------------------------------------|
 | GPS otomatis      | Mendeteksi lokasi pengguna via browser Geolocation API |
@@ -108,7 +102,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 | Reverse geocoding | Mengubah koordinat menjadi nama kota via Nominatim API |
 | Persistensi       | Lokasi terakhir tersimpan di localStorage              |
 
-### 🌤️ Data Cuaca Real-time
+### Data Cuaca Real-time
 | Fitur           | Deskripsi                                                    |
 |-----------------|--------------------------------------------------------------|
 | Curah hujan     | Data presipitasi dalam mm/jam                                |
@@ -118,7 +112,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 | Kode cuaca WMO  | Deskripsi kondisi cuaca (Cerah, Hujan, Badai, dll)           |
 | Fallback stale  | Menampilkan data terakhir jika API tidak tersedia            |
 
-### 🚨 Mesin Risiko Bencana
+### Mesin Risiko Bencana
 | Fitur                 | Deskripsi                                               |
 |-----------------------|---------------------------------------------------------|
 | Tiga level risiko     | Aman (hijau), Waspada (kuning), Bahaya (merah)          |
@@ -126,7 +120,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 | Rekomendasi tindakan  | Saran tindakan spesifik sesuai level risiko             |
 | Kalkulasi otomatis    | Risiko dihitung ulang setiap kali data cuaca diperbarui |
 
-### 🗺️ Peta Risiko Interaktif
+### Peta Risiko Interaktif
 | Fitur | Deskripsi |
 |-------|-----------|
 | Peta Leaflet | Peta interaktif berbasis OpenStreetMap |
@@ -135,7 +129,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 | Legenda peta | Keterangan warna risiko di sudut peta |
 | Fallback offline | Pesan informatif jika tile peta tidak tersedia |
 
-### 📚 Edukasi Bencana
+### Edukasi Bencana
 | Bencana | Konten |
 |---------|--------|
 | Banjir | Tanda peringatan, langkah sebelum/saat/sesudah, checklist |
@@ -150,7 +144,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 | Banjir Bandang | Tanda peringatan, langkah sebelum/saat/sesudah, checklist |
 | Cuaca Ekstrem | Tanda peringatan, langkah sebelum/saat/sesudah, checklist |
 
-### 🔔 Sistem Notifikasi & Alert
+### Sistem Notifikasi & Alert
 | Fitur | Deskripsi |
 |-------|-----------|
 | Alert otomatis | Notifikasi saat status risiko berubah |
@@ -160,7 +154,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 
 ---
 
-## 🛠️ Teknologi yang Digunakan
+## Teknologi yang Digunakan
 
 ### Core Technologies
 | Teknologi | Versi | Fungsi |
@@ -188,7 +182,7 @@ Kebutuhan yang melatarbelakangi proyek ini:
 
 ---
 
-## 🏗️ Arsitektur
+## Arsitektur
 
 ### Logika Kalkulasi Risiko
 
@@ -202,7 +196,7 @@ Selain itu → Aman
 
 ---
 
-## 📁 Struktur Proyek
+## Struktur Proyek
 
 ```
 disastersense-ai/
@@ -277,7 +271,7 @@ disastersense-ai/
 
 ---
 
-## 📥 Cara Instalasi
+## Cara Instalasi
 
 ### Prasyarat
 
@@ -326,7 +320,7 @@ npm test
 
 ---
 
-## 🎮 Cara Penggunaan
+## Cara Penggunaan
 
 ### 1. Pertama Kali Membuka Aplikasi
 
@@ -358,114 +352,7 @@ Saat pertama kali membuka, aplikasi akan meminta izin akses lokasi dari browser.
 
 ---
 
-## 👨‍💻 Peran Developer
-
-Proyek ini dikembangkan secara mandiri sebagai proyek portofolio untuk mendemonstrasikan kemampuan pengembangan aplikasi web modern dengan React dan TypeScript.
-
-### Kontribusi per Area
-
-| Area | Kontribusi |
-|------|------------|
-| **Arsitektur** | Merancang alur data dari lokasi → cuaca → risiko → notifikasi |
-| **UI/UX** | Desain antarmuka responsif dengan tema biru gelap konsisten |
-| **Landing Page** | Animasi gradient, blob dekoratif, dan efek fade-in |
-| **Dashboard** | Quick stats, kartu cuaca, riwayat alert, akses cepat |
-| **Peta Interaktif** | Integrasi Leaflet dengan marker dinamis dan popup |
-| **Mesin Risiko** | Algoritma kalkulasi risiko berdasarkan parameter cuaca |
-| **Edukasi** | Konten 11 jenis bencana alam Indonesia yang komprehensif |
-| **State Management** | Implementasi Zustand store dengan async actions |
-| **Testing** | Unit test dan property-based test untuk semua service |
-
----
-
-## 📚 Pembelajaran dari Proyek (Lessons Learned)
-
-### Keterampilan Teknis yang Diperoleh
-
-#### 1. TypeScript untuk Keamanan Tipe
-
-```typescript
-// Interface yang jelas mencegah bug runtime
-export interface WeatherData {
-  rainfall: number;    // mm/jam
-  windSpeed: number;   // km/jam
-  humidity: number;    // %
-  temperature: number; // °C
-  weatherCode: number; // kode WMO
-  timestamp: number;
-  isStale: boolean;
-}
-```
-
-#### 2. Zustand untuk State Management
-
-```typescript
-// Store yang bersih dengan async actions
-export const useAppStore = create<AppStore>((set, get) => ({
-  location: getCurrentLocation(), // load dari localStorage
-  weather: null,
-  riskResult: null,
-
-  setLocation: async (location) => {
-    set({ location, isLoadingWeather: true });
-    const weather = await fetchWeather(location);
-    const riskResult = calculate(weather);
-    set({ weather, riskResult, isLoadingWeather: false });
-  },
-}));
-```
-
-#### 3. Stale Data Pattern
-
-```typescript
-// Fallback ke data terakhir jika API gagal
-export async function fetchWeather(location: LocationData): Promise<WeatherData> {
-  try {
-    const data = await callApi(location);
-    lastWeatherData = data;
-    return data;
-  } catch {
-    if (lastWeatherData) return { ...lastWeatherData, isStale: true };
-    throw err;
-  }
-}
-```
-
-#### 4. Property-Based Testing dengan fast-check
-
-```typescript
-// Menguji properti yang harus selalu benar untuk input apapun
-it('status selalu salah satu dari tiga nilai valid', () => {
-  fc.assert(fc.property(
-    fc.float({ min: 0, max: 200 }),
-    fc.float({ min: 0, max: 200 }),
-    (rainfall, windSpeed) => {
-      const result = calculate({ rainfall, windSpeed, ...defaults });
-      return ['Aman', 'Waspada', 'Bahaya'].includes(result.status);
-    }
-  ));
-});
-```
-
-#### 5. Leaflet dengan React
-
-```typescript
-// Manajemen marker yang efisien — hanya update yang berubah
-markers.forEach((m) => {
-  const key = `${m.lat},${m.lon}`;
-  if (markersRef.current.has(key)) {
-    // Update marker yang sudah ada
-    existing.setIcon(icon);
-  } else {
-    // Tambah marker baru
-    const marker = L.marker([m.lat, m.lon], { icon }).addTo(map);
-    markersRef.current.set(key, marker);
-  }
-});
-```
----
-
-## 🙏 Ucapan Terima Kasih
+## Ucapan Terima Kasih
 
 ### API & Data
 
